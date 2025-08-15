@@ -1,0 +1,5 @@
+The PostSerializer is responsible for serializing and deserializing the Post model instances.
+The IsAuthorOrReadOnly permission class is a custom permission that allows read-only access to anyone, but only allows the author of the post to perform CRUD operations on it.
+The PostListCreateAPIView handles the list and create operations for the Post model. It requires token-based authentication (TokenAuthentication) and the IsAuthenticated and IsAuthorOrReadOnly permissions. When creating a new post, the perform_create method is overridden to associate the current user as the author of the post.
+The PostRetrieveUpdateDestroyAPIView handles the retrieve, update, and destroy operations for individual Post instances. It also requires token-based authentication and the IsAuthenticated and IsAuthorOrReadOnly permissions.
+In the urls.py file, we define the URL patterns for the two views, allowing clients to access the post list and individual post details.
